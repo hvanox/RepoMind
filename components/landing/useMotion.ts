@@ -81,6 +81,48 @@ export function useMotion() {
           });
         }
 
+        // The specimen diptych: grep gets struck out as the section settles,
+        // ask lands, then the citation arrives. One reading, one path.
+        const specimens = root.querySelector<HTMLElement>(".showcase-specimens");
+        if (specimens) {
+          const strike = specimens.querySelector<HTMLElement>(".specimen-strike");
+          const oldWord = specimens.querySelector<HTMLElement>(".specimen-word.old");
+          const newWord = specimens.querySelector<HTMLElement>(".specimen-word.new");
+          const cite = specimens.querySelector<HTMLElement>(".specimen-cite");
+
+          const diptych = gsap.timeline({
+            scrollTrigger: {
+              trigger: specimens,
+              start: "top 85%",
+              end: "top 35%",
+              scrub: 0.5
+            }
+          });
+
+          if (strike) {
+            diptych.fromTo(strike, { scaleX: 0 }, { scaleX: 1, ease: "none" }, 0);
+          }
+          if (oldWord) {
+            diptych.to(oldWord, { color: "#cbccd1", ease: "none" }, 0);
+          }
+          if (newWord) {
+            diptych.fromTo(
+              newWord,
+              { scale: 0.94 },
+              { scale: 1, ease: "none" },
+              0.12
+            );
+          }
+          if (cite) {
+            diptych.fromTo(
+              cite,
+              { opacity: 0, y: 12 },
+              { opacity: 1, y: 0, ease: "none" },
+              0.45
+            );
+          }
+        }
+
         // The margin notes drift slower than the headline: depth, not decoration.
         gsap.to(".hero-annot", {
           y: -56,

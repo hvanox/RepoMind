@@ -173,17 +173,39 @@ export function Landing({ stats = FALLBACK }: { stats?: DemoStats }) {
             </div>
 
             <div className="showcase-specimens" data-reveal>
-              <div className="specimen">
-                <p className="specimen-caption">Without context</p>
-                <div className="specimen-word old">grep</div>
-              </div>
-              <div className="specimen">
-                <p className="specimen-caption">With a citation</p>
-                <div className="specimen-word new">
-                  ask
-                  <span className="cursor" aria-hidden="true" />
+              <figure className="specimen specimen-old">
+                <figcaption className="specimen-caption">
+                  <span className="specimen-index">01</span>
+                  Without context
+                </figcaption>
+                <div className="specimen-stage">
+                  <span className="specimen-word old">
+                    grep
+                    <span className="specimen-strike" aria-hidden="true" />
+                  </span>
                 </div>
-              </div>
+                <p className="specimen-foot">
+                  <span className="specimen-cmd">$ grep -rn &quot;session&quot; .</span>
+                  <span className="specimen-note">matches, not answers</span>
+                </p>
+              </figure>
+
+              <figure className="specimen specimen-new">
+                <figcaption className="specimen-caption">
+                  <span className="specimen-index">02</span>
+                  With a citation
+                </figcaption>
+                <div className="specimen-stage">
+                  <span className="specimen-word new">
+                    ask
+                    <span className="cursor" aria-hidden="true" />
+                  </span>
+                </div>
+                <p className="specimen-foot">
+                  <span className="specimen-cite">src/lib/auth.ts:13</span>
+                  <span className="specimen-note">one line, with a path</span>
+                </p>
+              </figure>
             </div>
           </div>
         </section>
