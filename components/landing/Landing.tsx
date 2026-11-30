@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { CommandList } from "./CommandList";
 import { LiveDemo } from "./LiveDemo";
-import { useReveal } from "./useReveal";
+import { useMotion } from "./useMotion";
 import { ArrowUpRightIcon, LogoMark } from "@/components/ui/Icons";
 
 export type DemoStats = {
@@ -31,7 +31,7 @@ const FALLBACK: DemoStats = {
 };
 
 export function Landing({ stats = FALLBACK }: { stats?: DemoStats }) {
-  useReveal();
+  const scope = useMotion();
   const router = useRouter();
   const [url, setUrl] = useState("");
 
@@ -46,7 +46,7 @@ export function Landing({ stats = FALLBACK }: { stats?: DemoStats }) {
   }
 
   return (
-    <div className="landing">
+    <div className="landing" ref={scope}>
       <header className="landing-nav wrap">
         <Link className="wordmark" href="/">
           <LogoMark size={20} />
@@ -214,33 +214,46 @@ export function Landing({ stats = FALLBACK }: { stats?: DemoStats }) {
               <tbody>
                 <tr>
                   <td>Files indexed</td>
-                  <td>{stats.files}</td>
+                  <td>
+                    <span data-count={stats.files}>{stats.files}</span>
+                  </td>
                   <td>Text files inside the repository</td>
                 </tr>
                 <tr>
                   <td>Lines read</td>
-                  <td>{stats.lines.toLocaleString()}</td>
+                  <td>
+                    <span data-count={stats.lines} data-count-format="number">
+                      {stats.lines.toLocaleString()}
+                    </span>
+                  </td>
                   <td>Every line available to retrieval</td>
                 </tr>
                 <tr>
                   <td>Symbols found</td>
-                  <td>{stats.symbols}</td>
+                  <td>
+                    <span data-count={stats.symbols}>{stats.symbols}</span>
+                  </td>
                   <td>Functions, classes, types and routes</td>
                 </tr>
                 <tr>
                   <td>Import links</td>
-                  <td>{stats.links}</td>
+                  <td>
+                    <span data-count={stats.links}>{stats.links}</span>
+                  </td>
                   <td>Local imports resolved to indexed files</td>
                 </tr>
                 <tr>
                   <td>Index time</td>
-                  <td>{stats.indexMs} ms</td>
+                  <td>
+                    <span data-count={stats.indexMs}>{stats.indexMs}</span> ms
+                  </td>
                   <td>One process, no database</td>
                 </tr>
                 <tr>
                   <td>Risk findings</td>
                   <td>
-                    {stats.risks} · {stats.high} high
+                    <span data-count={stats.risks}>{stats.risks}</span> ·{" "}
+                    <span data-count={stats.high}>{stats.high}</span> high
                   </td>
                   <td>Static rules, ranked by severity</td>
                 </tr>

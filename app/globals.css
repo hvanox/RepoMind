@@ -1209,6 +1209,12 @@ ol {
   }
 }
 
+/* GSAP owns these transitions once it mounts; the rules above stay as the
+   no-JS fallback and are what reduced-motion users see. */
+.has-gsap [data-reveal] {
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
